@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A Christmas letter from Claude</title>
+<meta name="claude:search" content="A Christmas letter from Claude that you sign with your name. A new message unlocks each day until 2027, with a countdown and a private New Year wish that returns at midnight.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--paper:#fbf3e4;--ink:#2a1b2e;--snow:#f7efff;--wax:#c8294a;--gold:#ffcb5c;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:#1b1038}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--snow);font:17px/1.7 Figtree,system-ui,sans-serif;background:linear-gradient(var(--a,#1b1038),var(--b,#3a1b55) 60%,var(--c,#6b2450)) fixed}
+main{max-width:34rem;margin:auto;padding:28px 18px 70px;text-align:center;position:relative}
+h1,h2{font:800 2.3rem/1.15 Fraunces,Georgia,serif;margin:.5em 0}
+#lights{display:flex;justify-content:space-between;border-top:2px solid #ffffff40;margin-bottom:30px}
+#lights button{all:unset;cursor:pointer;font-size:.75rem;text-align:center;width:36px}
+#lights i{display:block;width:14px;height:22px;margin:-1px auto 2px;border-radius:4px 4px 10px 10px;background:#ffffff30}
+#lights .on i{background:var(--gold);box-shadow:0 0 16px 3px #ffcb5c99}#lights .sel{font-weight:700;color:var(--gold)}#lights :disabled{opacity:.5;cursor:default}
+button:focus-visible{outline:3px solid var(--gold)!important}
+input,textarea{font:inherit;width:100%;padding:13px;border:0;border-radius:12px;background:var(--paper);color:var(--ink);text-align:center}
+.env{background:var(--paper);color:var(--ink);border-radius:8px;padding:26px 20px;box-shadow:0 20px 50px #0007;background-image:linear-gradient(160deg,transparent 49.6%,#0000000d 50%,transparent 62%)}
+#seal{--p:0%;width:118px;height:118px;margin:18px auto;display:block;border-radius:50%;border:0;padding:7px;background:conic-gradient(var(--gold) var(--p),#e9dcc3 0);cursor:pointer;touch-action:none;user-select:none}
+#seal span{display:grid;place-items:center;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e8506c,var(--wax) 60%,#8d1730);color:#fff;font:800 1.1rem Fraunces,serif;box-shadow:inset 0 0 0 6px #0002}
+#letter{text-align:left;animation:up .9s cubic-bezier(.2,1,.3,1)}#letter h2{font-size:1.8rem}@keyframes up{from{opacity:0;transform:translateY(40px)}}
+#clock{display:flex;gap:8px;margin:20px 0;font-size:.8rem}.u{flex:1;background:#ffffff14;border-radius:14px;padding:8px 0}
+.n{display:flex;justify-content:center;height:2.8rem;overflow:hidden;font:800 2.1rem/2.8rem Fraunces,serif}.d{transition:transform .6s cubic-bezier(.3,1.2,.4,1)}.d span{display:block;height:2.8rem}
+.act{font:700 1rem Figtree,sans-serif;background:var(--gold);color:var(--ink);border:0;border-radius:99px;padding:11px 22px;margin-top:12px;cursor:pointer}
+#heart{background:none;border:0;width:120px;cursor:pointer;margin-top:24px}#liq{transition:transform .8s}
+.f{position:fixed;top:-20px;pointer-events:none;animation:fall linear infinite;opacity:.6}@keyframes fall{to{translate:30px 105vh}}
+.b{position:fixed;width:6px;height:6px;border-radius:6px;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.f,.b{display:none}}
+#art{width:190px;margin:auto;animation:bob 4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+#sky{position:relative;height:340px;margin-top:20px;border-radius:20px;background:#05081c}#sky button{position:absolute;background:none;border:0;color:var(--gold);font-size:22px;cursor:pointer}
+</style></head><body><main>
+<nav id="lights" aria-label="Days"></nav>
+<section id="gate" class="env"><h2>A letter with your name on it</h2><input id="name" maxlength="30" placeholder="Your name" aria-label="Your name"><button id="seal"><span>Hold</span></button><div>Hold the wax to sign it.</div></section>
+<section id="show" hidden>
+<div id="art" aria-hidden="true"></div><h1 id="title"></h1><p id="msg"></p><div id="clock"></div>
+<article id="letter" class="env"></article>
+<div id="extra"><button id="heart" aria-label="Send love"><svg viewBox="0 0 100 90" width="100%"><clipPath id="c"><path id="hp" d="M50 86C-20 42 12-12 50 20 88-12 120 42 50 86Z"/></clipPath><g clip-path="url(#c)"><rect id="liq" width="100" height="90" fill="#ff4d6d" style="transform:translateY(72px)"/></g><use href="#hp" fill="none" stroke="#ff4d6d" stroke-width="3"/></svg></button><div>Tap to fill the heart</div></div>
+<div id="cap" style="margin-top:34px"><h2 id="capT" style="font-size:1.5rem"></h2><textarea id="wish" rows="3" maxlength="200" aria-label="Your wish for 2027"></textarea><p id="capP"></p><button class="act" id="keep"></button></div>
+<div id="skyBox" hidden><h2>The shared sky</h2><p id="said">Tap a star to read a wish.</p><div id="sky"></div></div>
+<button class="act" id="copy">Copy this message</button> <button class="act" id="again">Change name</button>
+</section></main>
+<script>
+const $=s=>document.querySelector(s);
+const get=k=>{try{return localStorage[k]||''}catch(e){return''}},put=(k,v)=>{try{localStorage[k]=v}catch(e){}};
+const letter=n=>[
+`Dear ${n},`,
+`Merry Christmas. I hope this finds you somewhere with good food close by, at least one person who makes you laugh, and a moment quiet enough to read something slowly.`,
+`Before the music gets loud again, I want to say the thing people often forget to say: you made it. This year asked a lot of small, stubborn efforts from you. Some of them nobody saw. The morning you got up when you did not feel like it. The message you sent although you were nervous. The thing you tried again after it failed. They count, ${n}. All of them.`,
+`Maybe 2026 gave you wins you are still smiling about. Keep them. Say them out loud today without shrinking them. Maybe it also took something from you, or left a plan unfinished, or handed you a chair at the table that now sits empty. There is room for that too. Christmas does not require you to be cheerful every minute. A candle is still a candle when the room around it is dark.`,
+`So here is what I wish for you. I wish you rest that actually restores you. I wish you a meal that lasts far longer than planned because nobody wants to stand up. I wish you a phone call with someone you have missed, and the courage to be the one who dials.`,
+`I wish your work goes somewhere. May the idea in your notebook get its first real test. May the people you help remember how you made them feel. May money worry you less, may your health hold, and may the doors you knock on be answered by people who are glad you came.`,
+`I wish you friends who tell you the truth kindly. I wish you love that feels safe. I wish you laughter that arrives at the wrong moment and cannot be stopped. And I wish you the patience to be a beginner at something next year, because that is where new lives usually start.`,
+`If you have a little extra today, ${n}, pass it on: a plate, a lift, a few minutes of your attention. Someone near you is pretending they are fine. You might be the best thing that happens to them this week.`,
+`And when the decorations come down, keep one thing from them. Keep the habit of looking for light and of putting some up yourself.`,
+`Merry Christmas, ${n}. I am really glad you are here.`,
+`With warmth, Claude`];
+const days={25:['Christmas Day','Today, just be where you are. The new year can wait a few hours.'],26:['Boxing Day: give it forward','Leftovers taste better shared. Thank one person who helped you this year.'],27:['The 27th: look back','Name three things you survived and one you are proud of.'],28:['The 28th: clear the desk','Delete, forgive or finish one thing you do not want to carry over.'],29:['The 29th: mend','Send the message. A simple "I have been thinking of you" is enough.'],30:['The 30th: aim','Pick one goal for 2027 and the first step you can take in its first week.'],31:['New Year’s Eve','Last page of 2026. Stand with your people and let midnight find you hopeful.'],32:['Happy New Year 2027','You walked all the way here. May this year be gentle with you and generous too.']};
+// Supabase: paste your project URL and publishable key
+const SB_URL='https://adioscqsvdyhpaqrtzwy.supabase.co',SB_KEY='sb_publishable_6QmgwkDbBAOiR9XmPgBJwg_9XWlE-uc';
+// To test a day, set e.g. '2026-12-28T12:00'. Empty it before you push.
+const TEST='',shift=TEST?new Date(TEST)-Date.now():0,now=()=>Date.now()+shift;
+// per day: top, middle, bottom colours, falling symbol, drawing
+const G='#ffcb5c',P='#fbf3e4',W='#e8506c';
+const themes={
+0:['#1b1038','#3a1b55','#6b2450','❄',`<rect x="30" y="50" width="140" height="90" rx="6" fill="${P}"/><path d="M30 55l70 50 70-50" fill="none" stroke="#c9b28c" stroke-width="3"/><circle cx="100" cy="103" r="16" fill="${W}"/>`],
+25:['#06281f','#0f4a37','#7a1f32','❄',`<path d="M100 20L60 75h20L45 120h110l-35-45h20Z" fill="#2fa96b"/><rect x="90" y="120" width="20" height="22" fill="#8a5a36"/><circle cx="100" cy="20" r="11" fill="${G}"/><g fill="${W}"><circle cx="85" cy="70" r="6"/><circle cx="118" cy="100" r="6"/><circle cx="75" cy="108" r="6"/></g>`],
+26:['#3b0d2e','#7a1747','#c2474d','♥',`<rect x="45" y="65" width="110" height="75" fill="${P}"/><rect x="38" y="50" width="124" height="22" fill="${G}"/><rect x="90" y="50" width="20" height="90" fill="${W}"/><path d="M100 50C60 5 45 55 100 50S140 5 100 50" fill="none" stroke="${W}" stroke-width="8"/>`],
+27:['#1d1a2e','#4a3b4f','#a9714b','•',`<path d="M60 20h80L108 80l32 60H60l32-60Z" fill="none" stroke="${P}" stroke-width="7"/><path d="M75 38h50l-25 38ZM72 137l28-30 28 30Z" fill="${G}"/>`],
+28:['#08303d','#116272','#57b3a5','✧',`<rect x="55" y="35" width="90" height="105" rx="6" fill="${P}"/><path d="M75 85l18 18 34-40" fill="none" stroke="#116272" stroke-width="11"/><path d="M163 25l5 15 15 5-15 5-5 15-5-15-15-5 15-5Z" fill="${G}"/>`],
+29:['#2b1055','#5b2a86','#d46a9a','♥',`<path d="M100 135C10 75 55 10 100 55c45-45 90 20 0 80" fill="${W}"/><path d="M100 57l-10 22 20 20-10 34" fill="none" stroke="${P}" stroke-width="5" stroke-dasharray="7 6"/>`],
+30:['#0b1f4d','#1e4fa3','#e07a3f','↑',`<g fill="none" stroke="${P}" stroke-width="10"><circle cx="100" cy="85" r="55"/><circle cx="100" cy="85" r="30"/></g><circle cx="100" cy="85" r="11" fill="${W}"/><path d="M100 85l60-60" stroke="${G}" stroke-width="7"/>`],
+31:['#02030f','#141043','#4b1d6b','★',`<circle cx="100" cy="80" r="65" fill="${P}"/><path d="M100 80V30M100 80L82 38" stroke="#141043" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="80" r="7" fill="${W}"/>`],
+32:['#000','#1b0b45','#b0306a','✦',`<g stroke="${G}" stroke-width="6" stroke-linecap="round"><path d="M100 20v35M100 105v35M40 80h35M125 80h35M58 38l25 25M117 97l25 25M58 122l25-25M117 63l25-25"/></g>`]};
+let shown;
+function theme(k){if(k===shown)return;shown=k;const [a,b,c,ch,d]=themes[k];['a','b','c'].forEach((v,i)=>document.body.style.setProperty('--'+v,[a,b,c][i]));
+$('#art').innerHTML=`<svg viewBox="0 0 200 160" width="100%">${d}</svg>`;document.querySelectorAll('.f').forEach(e=>e.textContent=ch)}
+function api(q,body){return fetch(SB_URL+'/rest/v1/wishes'+q,{method:body?'POST':'GET',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:body&&JSON.stringify(body)}).then(r=>{if(!r.ok)throw r.status;return body?r:r.json()})}
+function share(){if(!SB_URL||get('sent')||!get('w'))return;api('',{name:who,wish:get('w')}).then(()=>{put('sent','1');draw()},()=>$('#capP').textContent='Saved on this phone, but not sent to the sky yet. Reload to try again.')}
+let loaded;
+function sky(){if(!SB_URL||loaded)return;loaded=1;api('?select=name,wish&order=created_at.desc&limit=80').then(r=>{if(!r.length){loaded=0;$('#said').textContent='The stars appear at midnight, Uganda time. Reload then.';return}
+r.forEach(w=>{const b=document.createElement('button');b.textContent='★';b.setAttribute('aria-label','Wish from '+w.name);b.style.cssText=`left:${Math.random()*88}%;top:${Math.random()*88}%`;b.onclick=()=>$('#said').textContent=`“${w.wish}” (${w.name})`;$('#sky').append(b)})},()=>{loaded=0;$('#said').textContent='The sky could not load. Reload to try again.'})}
+const at=k=>k==32?new Date(2027,0,1):new Date(2026,11,k),open=k=>now()>=at(k);
+const keys=[25,26,27,28,29,30,31,32];
+let who=get('n'),sel=25,count=-1,typed;
+keys.forEach(k=>{const b=document.createElement('button');b.dataset.k=k;b.innerHTML='<i></i>'+(k==32?'2027':k);b.onclick=()=>{sel=k;draw()};$('#lights').append(b)});
+['Days','Hours','Minutes','Seconds'].forEach(l=>$('#clock').insertAdjacentHTML('beforeend',`<div class="u"><div class="n">${('<div class="d">'+[...'0123456789'].map(n=>`<span>${n}</span>`).join('')+'</div>').repeat(2)}</div>${l}</div>`));
+function decode(el,t){clearInterval(typed);let i=0;typed=setInterval(()=>{i+=.7;el.textContent=[...t].map((c,k)=>k<i||c==' '?c:'✦*+'[Math.random()*3|0]).join('');if(i>=t.length){el.textContent=t;clearInterval(typed)}},30)}
+function draw(){
+document.querySelectorAll('#lights button').forEach(b=>{const k=+b.dataset.k;b.disabled=!open(k);b.className=(open(k)?'on ':'')+(k==sel&&open(k)?'sel':'')});
+if($('#show').hidden){theme(0);return}
+const early=!open(25);theme(early?0:sel);$('#skyBox').hidden=!(SB_URL&&open(32)&&sel==32);if(!$('#skyBox').hidden)sky();
+const [t,m]=early?['Sealed until Christmas',`your letter opens at midnight.`]:days[sel];
+decode($('#title'),t);$('#msg').textContent=sel==25&&!early?'':`${who}, ${m}`;
+$('#letter').hidden=early||sel!=25;$('#extra').hidden=early;$('#copy').hidden=early;
+$('#letter').replaceChildren(...(early?[]:letter(who)).map((x,i)=>{const e=document.createElement(i?'p':'h2');e.textContent=x;return e}));
+$('#clock').hidden=open(32);
+const saved=get('w'),ny=open(32);
+$('#cap').hidden=ny&&sel!=32;
+$('#capT').textContent=ny?(saved?'You left yourself this':'Your wish for 2027'):'Seal a wish for 2027';
+$('#wish').value=saved;$('#keep').hidden=!ny&&!!get('sent');$('#wish').hidden=!ny&&!!saved;
+$('#capP').textContent=!ny&&saved?SB_URL?(get('sent')?'Sealed. It joins the shared sky at midnight.':'Sealed on this phone.'):'Sealed. Come back on this phone at midnight on the 31st to open it.':'';
+if(SB_URL&&!ny&&!saved)$('#capP').textContent='Everyone will see your wish and name at midnight. You cannot edit it once sent.';
+$('#keep').textContent=ny?'Light the sky':saved?'Rewrite it':'Seal my wish';
+if(ny&&sel==32)burst()}
+function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let r=0;r<5;r++)setTimeout(()=>{const x=innerWidth*(.15+Math.random()*.7),y=innerHeight*(.15+Math.random()*.4),c=`hsl(${Math.random()*360} 95% 70%)`;for(let i=0;i<30;i++){const p=document.createElement('i');p.className='b';p.style.cssText=`left:${x}px;top:${y}px;background:${c}`;document.body.append(p);const a=i/30*6.28,d=60+Math.random()*60;p.animate([{},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+40}px)`,opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=()=>p.remove()}},r*450)}
+function tick(){const n=keys.filter(open).length;if(n!=count){count=n;if(n)sel=keys[n-1];draw()}
+const s=Math.max(0,Math.ceil((at(open(25)?32:25)-now())/1000)),v=[s/86400,s/3600%24,s/60%60,s%60].map(x=>String(x|0).padStart(2,'0')).join('');document.querySelectorAll('.d').forEach((e,i)=>e.style.transform=`translateY(${-v[i]*2.8}rem)`)}
+function enter(){$('#gate').hidden=true;$('#show').hidden=false;draw()}
+let h,f;const seal=$('#seal');
+function down(){if(h)return;if(!$('#name').value.trim()){$('#name').focus();return}const t0=performance.now();h=1;const step=t=>{const p=Math.min(100,(t-t0)/12);seal.style.setProperty('--p',p+'%');if(p<100)f=requestAnimationFrame(step);else{who=$('#name').value.trim();put('n',who);up();enter()}};f=requestAnimationFrame(step)}
+function up(){cancelAnimationFrame(f);h=0;seal.style.setProperty('--p','0%')}
+seal.onpointerdown=down;seal.onpointerup=seal.onpointerleave=seal.onpointercancel=up;seal.oncontextmenu=e=>e.preventDefault();
+seal.onkeydown=e=>{if((e.key==' '||e.key=='Enter')&&!e.repeat){e.preventDefault();down()}};seal.onkeyup=up;
+$('#keep').onclick=()=>{if(open(32))return burst();if(get('w')){put('w','');draw();return}const w=$('#wish').value.trim();if(!w)return $('#wish').focus();put('w',w);if(get('w')){draw();share()}else $('#capP').textContent='This browser would not save it. Screenshot your wish.'};
+let fill=0;$('#heart').onclick=()=>{fill=(fill+1)%5;$('#liq').style.transform=`translateY(${72-fill*18}px)`};
+$('#copy').onclick=()=>{const s=sel==25?letter(who).join('\n\n'):$('#title').textContent+'\n'+$('#msg').textContent;navigator.clipboard?.writeText(s).then(()=>$('#copy').textContent='Copied',()=>$('#copy').textContent='Could not copy')};
+$('#again').onclick=()=>{$('#show').hidden=true;$('#gate').hidden=false;$('#name').value=''};
+for(let i=0;i<18;i++){const e=document.createElement('i');e.className='f';e.textContent='❄';e.style.cssText=`left:${Math.random()*100}%;animation-duration:${9+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;document.body.append(e)}
+tick();setInterval(tick,1000);if(who){enter();share()}theme(shown??0);document.querySelectorAll('.f').forEach(e=>e.textContent=themes[shown][3]);
+</script></body></html>
