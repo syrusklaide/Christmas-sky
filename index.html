@@ -79,15 +79,27 @@ input,textarea{-webkit-appearance:none;appearance:none}
 #sky{gap:12px}
 .bub{display:grid;place-items:center;max-width:min(240px,100%);padding:16px 20px;border-radius:36px;font-size:.95rem;line-height:1.4;color:#fff;border:1px solid hsl(var(--h) 100% 85%/.8);background:radial-gradient(ellipse 22% 14% at 26% 16%,#fffc,transparent 100%),radial-gradient(circle at 50% 45%,hsl(var(--h) 90% 60%/.15),hsl(var(--h) 90% 65%/.55));box-shadow:inset 0 0 18px hsl(var(--h) 100% 80%/.6),0 0 16px hsl(var(--h) 90% 65%/.45);animation:float 6s ease-in-out infinite}
 .bub.round{width:128px;aspect-ratio:1;border-radius:50%;padding:14px}@keyframes float{50%{transform:translateY(-12px) scale(1.03)}}
+#sky{display:block;position:relative;height:min(76vh,660px);min-height:340px;padding:0;overflow:hidden;border-radius:24px;border:1px solid #ffffff40;box-shadow:0 0 50px #ffb03a44}
+#sky canvas{display:block;width:100%;height:100%;cursor:pointer;touch-action:manipulation}
+#sky #note{position:absolute;left:50%;top:44%;translate:-50% -50%;width:min(300px,86%);max-height:70%;overflow:auto;padding:28px 22px;border:3px double #c99a35;border-radius:24px;background:#fff7e3;color:#3a1430;font:400 1.25rem/1.5 Fraunces,serif;box-shadow:0 0 60px #ffb03a;animation:up .5s}
+#sky #full{position:absolute;right:10px;top:calc(10px + env(safe-area-inset-top,0px));margin:0;animation:none;opacity:.85}
+#sky.full{position:fixed;inset:0;z-index:40;height:100%;border-radius:0}
+body.her{--a:#071b3d!important;--b:#1f5f99!important;--c:#4f8fc4!important}
+body.her .f{color:#ffc2d4}body.her #art{animation:beat 1.4s infinite;filter:drop-shadow(0 0 30px #ffb3cdcc)}
+body.her #title{font:400 clamp(2.4rem,11vw,3.6rem)/1.3 'Great Vibes',cursive;background-image:linear-gradient(100deg,#cfeaff,#fff,#ffc2d4,#cfeaff)}
+body.her .env{background-color:#f0f8ff;border-color:#6aaede}body.her .env::before{background:repeating-linear-gradient(45deg,#3d8fd1 0 10px,#fff 10px 20px)}
+body.her #letter h2,body.her #letter p:last-of-type{color:#1c5c96}
+body.her #msg:not(:empty){background:#f0f8ff;color:#0d2c4f;border:3px double #6aaede;border-radius:28px;clip-path:none;rotate:0deg;outline:0;font:italic 1.25rem/1.7 Fraunces,serif;text-align:center}
+body.her .u{background:#ffffff1f;border:1px solid #cfeaff;border-radius:50% 50% 16px 16px;clip-path:none;transform:none}
 </style></head><body><svg id="hills" viewBox="0 0 400 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 55Q90 10 200 55T400 40V100H0Z" fill="#b9c8ee" opacity=".5"/><path d="M0 80Q110 40 230 78T400 70V100H0Z" fill="#f4f7ff"/></svg><div id="break" hidden aria-hidden="true"><div class="pack"><i></i><div class="wax"><b></b><b></b></div></div><p id="brk"></p></div><main>
 <nav id="lights" aria-label="Days"></nav>
 <section id="gate" class="env"><h2>A letter with your name on it</h2><input id="name" maxlength="30" placeholder="Your name" aria-label="Your name"><button id="seal"><span>Hold</span></button><div>Hold the wax to sign it.</div></section>
 <section id="show" hidden>
 <div id="art" aria-hidden="true"></div><h1 id="title"></h1><p id="msg"></p><div id="clock"></div>
 <article id="letter" class="env"></article>
-<div id="extra"><button id="heart" aria-label="Send love"><svg viewBox="0 0 100 90" width="100%"><clipPath id="c"><path id="hp" d="M50 86C-20 42 12-12 50 20 88-12 120 42 50 86Z"/></clipPath><g clip-path="url(#c)"><rect id="liq" width="100" height="90" fill="#ff4d6d" style="transform:translateY(72px)"/></g><use href="#hp" fill="none" stroke="#ff4d6d" stroke-width="3"/></svg></button><div>Tap to fill the heart</div></div>
+<div id="forgive" class="glass" hidden><h2>Forgive me?</h2><button class="act" id="yes">I forgive you</button> <button class="act" id="no">Not yet</button><p id="ans" aria-live="polite"></p></div><div id="extra"><button id="heart" aria-label="Send love"><svg viewBox="0 0 100 90" width="100%"><clipPath id="c"><path id="hp" d="M50 86C-20 42 12-12 50 20 88-12 120 42 50 86Z"/></clipPath><g clip-path="url(#c)"><rect id="liq" width="100" height="90" fill="#ff4d6d" style="transform:translateY(72px)"/></g><use href="#hp" fill="none" stroke="#ff4d6d" stroke-width="3"/></svg></button><div id="why">Tap to fill the heart</div></div>
+<div id="skyBox" hidden><h2>The lantern sky</h2><p id="said">Lighting the lanterns…</p><div id="sky"><canvas aria-label="Lanterns carrying everyone's wishes"></canvas><button id="note" hidden></button><button class="act" id="full">Full screen</button></div><button class="act" id="catch">Catch a lantern</button></div>
 <div id="cap" style="margin-top:34px"><h2 id="capT" style="font-size:1.5rem"></h2><textarea id="wish" rows="3" maxlength="200" aria-label="Your wish for 2027"></textarea><p id="capP"></p><button class="act" id="keep"></button></div>
-<div id="skyBox" hidden><h2>The shared sky</h2><p id="said">Everyone’s wishes, floating up.</p><div id="sky"></div></div>
 <button class="act" id="copy">Copy this message</button> <button class="act" id="again">Change name</button>
 </section></main>
 <script>
@@ -126,10 +138,45 @@ let shown;
 function theme(k){if(k===shown)return;shown=k;document.body.dataset.day=k;const [a,b,c,ch,d]=themes[k];['a','b','c'].forEach((v,i)=>document.body.style.setProperty('--'+v,[a,b,c][i]));
 $('#art').innerHTML=`<svg viewBox="0 0 200 160" width="100%">${d}</svg>`;document.querySelectorAll('.f').forEach(e=>e.textContent=ch)}
 function api(q,body){return fetch(SB_URL+'/rest/v1/wishes'+q,{method:body?'POST':'GET',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:body&&JSON.stringify(body)}).then(r=>{if(!r.ok)throw r.status;return body?r:r.json()})}
-function share(){if(!SB_URL||get('sent')||!get('w'))return;api('',{wish:get('w')}).then(()=>{put('sent','1');draw()},()=>$('#capP').textContent='Saved on this phone, but not sent to the sky yet. Reload to try again.')}
+function share(){if(isHer()||!SB_URL||get('sent')||!get(wk()))return;api('',{wish:get(wk())}).then(()=>{put('sent','1');draw()},()=>$('#capP').textContent='Saved on this phone, but not sent to the sky yet. Reload to try again.')}
 let loaded;
-function sky(){if(!SB_URL||loaded)return;loaded=1;api('?select=wish&order=created_at.desc&limit=500').then(r=>{if(!r.length){loaded=0;$('#said').textContent='The bubbles appear at midnight, Uganda time. Reload then.';return}
-r.forEach((w,i)=>{const b=document.createElement('div');b.className='bub'+(w.wish.length<40?' round':'');b.textContent=w.wish;b.style.cssText=`--h:${[345,45,155,200,280][i%5]};animation-delay:-${Math.random()*6}s;margin-top:${Math.random()*22}px`;$('#sky').append(b)})},()=>{loaded=0;$('#said').textContent='The sky could not load. Reload to try again.'})}
+const SK={q:[],L:[],st:[],fx:[],i:0,run:0,tx:0,shoot:null};
+const cv=$('#sky canvas'),cx=cv.getContext('2d'),R=Math.random,calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function sprite(c1,c2){const c=document.createElement('canvas');c.width=200;c.height=240;const g=c.getContext('2d');
+let r=g.createRadialGradient(100,125,10,100,125,105);r.addColorStop(0,c2+'aa');r.addColorStop(1,c2+'00');g.fillStyle=r;g.fillRect(0,0,200,240);
+r=g.createLinearGradient(0,55,0,180);r.addColorStop(0,c1);r.addColorStop(.6,c2);r.addColorStop(1,'#fff3b0');g.fillStyle=r;
+g.beginPath();g.moveTo(70,180);g.bezierCurveTo(30,100,45,55,100,55);g.bezierCurveTo(155,55,170,100,130,180);g.fill();
+g.strokeStyle='#7a2a1055';g.lineWidth=2;[-18,0,18].forEach(d=>{g.beginPath();g.moveTo(100+d*.3,56);g.quadraticCurveTo(100+d*2,110,100+d,180);g.stroke()});
+g.fillStyle='#fffbe0';g.beginPath();g.ellipse(100,178,28,7,0,0,7);g.fill();return c}
+const lamp=sprite('#ff7a3d','#ffb03a'),gold=sprite('#ff3d77','#ff8fb0');
+for(let i=0;i<170;i++)SK.st.push({x:R(),y:R()*.8,r:R()*1.4+.3,p:R()*7});
+const spawn=first=>{const t=SK.q[SK.i++%SK.q.length];return{t,mine:t===get(wk()),x:.06+R()*.88,y:first?.4+R()*1.1:1.1+R()*.25,z:.45+R()*.6,p:R()*7}};
+function boom(x,y){const h=R()*360;for(let i=0;i<46;i++){const a=i/46*6.28,v=.5+R()*1.8;SK.fx.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,h})}}
+let prev=0,nextBoom=0;
+function frame(t){requestAnimationFrame(frame);const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;const dt=Math.min(50,t-prev),k=Math.min(2,devicePixelRatio||1);prev=t;
+if(cv.width!=Math.round(W*k)||cv.height!=Math.round(H*k)){cv.width=Math.round(W*k);cv.height=Math.round(H*k)}cx.setTransform(k,0,0,k,0,0);
+const hz=H*.8;let g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,'#030518');g.addColorStop(.6,'#15174a');g.addColorStop(.8,'#6a2c63');g.addColorStop(.8,'#0b0f30');g.addColorStop(1,'#02030d');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+cx.fillStyle='#fff';SK.st.forEach(o=>{cx.globalAlpha=.35+.65*Math.abs(Math.sin(t/900+o.p));cx.beginPath();cx.arc(o.x*W+SK.tx*o.r*6,o.y*H,o.r,0,7);cx.fill()});cx.globalAlpha=1;
+cx.shadowColor='#fff3c4';cx.shadowBlur=40;cx.fillStyle='#fff6d8';cx.beginPath();cx.arc(W*.8,H*.13,Math.min(W,H)*.06,0,7);cx.fill();cx.shadowBlur=0;
+if(!SK.shoot&&!calm&&R()<.004)SK.shoot={x:R()*W,y:R()*H*.3,l:1};const m=SK.shoot;if(m){m.x+=dt*.5;m.y+=dt*.2;m.l-=dt/900;cx.strokeStyle=`rgba(255,255,255,${Math.max(0,m.l)})`;cx.lineWidth=2;cx.beginPath();cx.moveTo(m.x,m.y);cx.lineTo(m.x-80,m.y-32);cx.stroke();if(m.l<=0)SK.shoot=null}
+cx.fillStyle='#070a22';cx.beginPath();cx.moveTo(0,hz);for(let x=0;x<=W+40;x+=40)cx.lineTo(x,hz-16-12*Math.sin(x/70)-8*Math.sin(x/31));cx.lineTo(W,hz);cx.fill();
+SK.L.sort((a,b)=>a.z-b.z);SK.L.forEach((o,i)=>{if(!calm&&!o.hold)o.y-=dt*.00004*o.z;if(o.y<-.15)return SK.L[i]=spawn();
+const s=Math.min(96,W*.2)*o.z,x=o.x*W+Math.sin(t/1500+o.p)*14*o.z+SK.tx*o.z*22,y=o.y*H,img=o.mine?gold:lamp;o.sx=x;o.sy=y;o.s=s;
+const ry=hz+(hz-y)*.3;if(y<hz&&ry<H){cx.globalAlpha=.25*o.z;cx.drawImage(img,x-s/2+Math.sin(t/250+ry/7)*4,ry-s*.3,s,s*.6)}
+cx.globalAlpha=Math.min(1,.35+o.z*.7);cx.drawImage(img,x-s/2,y-s*.65,s,s*1.2);cx.globalAlpha=1;
+if(o.mine){cx.fillStyle='#fff';cx.font='700 12px Figtree,sans-serif';cx.textAlign='center';cx.fillText('yours',x,y+s*.55)}});
+if(!calm&&t>nextBoom){nextBoom=t+2200+R()*2500;boom(R()*W,H*(.1+R()*.3))}
+cx.globalCompositeOperation='lighter';SK.fx=SK.fx.filter(p=>{p.x+=p.vx*dt/10;p.y+=p.vy*dt/10;p.vy+=dt*.0012;p.l-=dt/1300;if(p.l<=0)return false;cx.fillStyle=`hsla(${p.h},100%,68%,${p.l})`;cx.beginPath();cx.arc(p.x,p.y,2.2*p.l+.5,0,7);cx.fill();return true});cx.globalCompositeOperation='source-over'}
+let held;
+function read(o){if(held)held.hold=0;held=o;o.hold=1;const n=$('#note');n.textContent=o.t;n.hidden=false}
+$('#note').onclick=()=>{$('#note').hidden=true;if(held){held.hold=0;boom(held.sx,held.sy)}};
+cv.onpointermove=e=>SK.tx=(e.offsetX/cv.clientWidth-.5)*(calm?0:1);
+cv.onclick=e=>{const o=[...SK.L].reverse().find(o=>Math.hypot(e.offsetX-o.sx,e.offsetY-o.sy)<Math.max(26,o.s*.55));o?read(o):boom(e.offsetX,e.offsetY)};
+$('#catch').onclick=()=>{const v=SK.L.filter(o=>o.sy>0&&o.sy<cv.clientHeight);if(v.length){read(v[R()*v.length|0]);$('#sky').scrollIntoView({block:'center',behavior:'smooth'})}};
+$('#full').onclick=()=>{const f=$('#sky').classList.toggle('full');$('#full').textContent=f?'Close':'Full screen'};
+function sky(){if(!SB_URL||loaded)return;loaded=1;api('?select=wish&order=created_at.desc&limit=500').then(r=>{if(!r.length){loaded=0;$('#said').textContent='The lanterns rise at midnight, Uganda time. Reload then.';return}
+SK.q=r.map(w=>w.wish);SK.i=0;SK.L=Array.from({length:Math.min(innerWidth<600?22:40,Math.max(14,r.length))},()=>spawn(1));
+$('#said').textContent=`${r.length} ${r.length==1?'wish':'wishes'} rising. Tap a lantern to read it, or tap the dark for a firework.`;if(!SK.run){SK.run=1;requestAnimationFrame(frame)}},()=>{loaded=0;$('#said').textContent='The sky could not load. Reload to try again.'})}
 const at=k=>k==32?new Date(2027,0,1):new Date(2026,11,k),open=k=>now()>=at(k);
 const keys=[25,26,27,28,29,30,31,32];
 let who=get('n'),sel=25,count=-1,typed;
@@ -139,19 +186,20 @@ function decode(el,t){clearInterval(typed);let i=0;typed=setInterval(()=>{i+=.7;
 function draw(){
 document.querySelectorAll('#lights button').forEach(b=>{const k=+b.dataset.k;b.disabled=!open(k);b.className=(open(k)?'on ':'')+(k==sel&&open(k)?'sel':'')});
 if($('#show').hidden){theme(0);return}
-const early=!open(25);theme(early?0:sel);$('#skyBox').hidden=!(SB_URL&&open(32)&&sel==32);if(!$('#skyBox').hidden)sky();
-const [t,m]=early?['Sealed until Christmas',`your letter opens at midnight.`]:days[sel];
-decode($('#title'),t);$('#msg').textContent=sel==25&&!early?'':`${who}, ${m}`;
+const early=!open(25);theme(early?0:sel);dress();$('#skyBox').hidden=!(SB_URL&&open(32)&&sel==32);if(!$('#skyBox').hidden)sky();
+const [t,m]=early?['Sealed until Christmas',`your letter opens at midnight.`]:(isHer()?hers:days)[sel];
+decode($('#title'),t);$('#msg').textContent=sel==25&&!early?'':isHer()&&!early?m:`${who}, ${m}`;
 $('#letter').hidden=early||sel!=25;$('#extra').hidden=early;$('#copy').hidden=early;
-$('#letter').replaceChildren(...(early?[]:letter(who)).map((x,i)=>{const e=document.createElement(i?'p':'h2');e.textContent=x;return e}));
+$('#letter').replaceChildren(...(early?[]:(isHer()?herLetter:letter(who))).map((x,i)=>{const e=document.createElement(i?'p':'h2');e.textContent=x;return e}));
 $('#clock').hidden=open(32);
-const saved=get('w'),ny=open(32);
+const saved=get(wk()),ny=open(32);
 $('#cap').hidden=ny&&sel!=32;
 $('#capT').textContent=ny?(saved?'You left yourself this':'Your wish for 2027'):'Seal a wish for 2027';
 $('#wish').value=saved;$('#keep').hidden=!ny&&!!get('sent');$('#wish').hidden=!ny&&!!saved;
 $('#capP').textContent=!ny&&saved?SB_URL?(get('sent')?'Sealed. It joins the shared sky at midnight.':'Sealed on this phone.'):'Sealed. Come back on this phone at midnight on the 31st to open it.':'';
 if(SB_URL&&!ny&&!saved)$('#capP').textContent='Everyone will see your wish at midnight, without your name, so leave names out of it. You cannot edit it once sent.';
 $('#keep').textContent=ny?'Light the sky':saved?'Rewrite it':'Seal my wish';
+if(isHer()&&!ny){$('#capP').textContent=saved?'Sealed. Only you will see it, on this phone.':'Only you will see this one.';$('#keep').hidden=false}
 if(ny&&sel==32)burst()}
 function burst(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let r=0;r<5;r++)setTimeout(()=>{const x=innerWidth*(.15+Math.random()*.7),y=innerHeight*(.15+Math.random()*.4),c=`hsl(${Math.random()*360} 95% 70%)`;for(let i=0;i<30;i++){const p=document.createElement('i');p.className='b';p.style.cssText=`left:${x}px;top:${y}px;background:${c}`;document.body.append(p);const a=i/30*6.28,d=60+Math.random()*60;p.animate([{},{transform:`translate(${Math.cos(a)*d}px,${Math.sin(a)*d+40}px)`,opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=()=>p.remove()}},r*450)}
 function tick(){const n=keys.filter(open).length;if(n!=count){const was=count;count=n;if(n)sel=keys[n-1];draw();if(was>=0&&!$('#show').hidden)play()}
@@ -160,7 +208,7 @@ let timers=[],away=0;
 function reveal(){const e=$('#show');e.classList.remove('in');e.offsetWidth;e.classList.add('in')}
 function play(){if(document.hidden){document.addEventListener('visibilitychange',play,{once:true});return}
 if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-const o=$('#break');timers.forEach(clearTimeout);o.className='';o.hidden=false;$('#brk').textContent=`${who}, ${sel==32?'2027':'December '+sel} is here`;
+const o=$('#break');timers.forEach(clearTimeout);o.className='';o.hidden=false;$('#brk').textContent=isHer()?'For you, my Senorita ❤':`${who}, ${sel==32?'2027':'December '+sel} is here`;
 timers=[setTimeout(()=>o.className='shake',600),setTimeout(()=>{o.className='crack';burst()},1600),setTimeout(()=>o.className='crack gone',2700),setTimeout(()=>{o.hidden=true;draw();reveal()},3200)]}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(away&&Date.now()-away>3e5&&!$('#show').hidden)play()});
 function enter(){$('#gate').hidden=true;$('#show').hidden=false;draw();play()}
@@ -169,10 +217,34 @@ function down(){if(h)return;if(!$('#name').value.trim()){$('#name').focus();retu
 function up(){cancelAnimationFrame(f);h=0;seal.style.setProperty('--p','0%')}
 seal.onpointerdown=down;seal.onpointerup=seal.onpointerleave=seal.onpointercancel=up;seal.oncontextmenu=e=>e.preventDefault();
 seal.onkeydown=e=>{if((e.key==' '||e.key=='Enter')&&!e.repeat){e.preventDefault();down()}};seal.onkeyup=up;
-$('#keep').onclick=()=>{if(open(32))return burst();if(get('w')){put('w','');draw();return}const w=$('#wish').value.trim();if(!w)return $('#wish').focus();put('w',w);if(get('w')){draw();share()}else $('#capP').textContent='This browser would not save it. Screenshot your wish.'};
+$('#keep').onclick=()=>{if(open(32))return burst();if(get(wk())){put(wk(),'');draw();return}const w=$('#wish').value.trim();if(!w)return $('#wish').focus();put(wk(),w);if(get(wk())){draw();share()}else $('#capP').textContent='This browser would not save it. Screenshot your wish.'};
 let fill=0;$('#heart').onclick=()=>{fill=(fill+1)%5;$('#liq').style.transform=`translateY(${72-fill*18}px)`};
-$('#copy').onclick=()=>{const s=sel==25?letter(who).join('\n\n'):$('#title').textContent+'\n'+$('#msg').textContent;navigator.clipboard?.writeText(s).then(()=>$('#copy').textContent='Copied',()=>$('#copy').textContent='Could not copy')};
-$('#again').onclick=()=>{$('#show').hidden=true;$('#gate').hidden=false;$('#name').value=''};
+$('#copy').onclick=()=>{const s=sel==25?(isHer()?herLetter:letter(who)).join('\n\n'):$('#title').textContent+'\n'+$('#msg').textContent;navigator.clipboard?.writeText(s).then(()=>$('#copy').textContent='Copied',()=>$('#copy').textContent='Could not copy')};
+$('#again').onclick=()=>{document.body.classList.remove('her');$('#show').hidden=true;$('#gate').hidden=false;$('#name').value=''};
 for(let i=0;i<(innerWidth<500?26:45);i++){const e=document.createElement('i');e.className='f';e.textContent='❄';e.style.cssText=`font-size:${8+Math.random()*18}px;opacity:${.25+Math.random()*.6};left:${Math.random()*100}%;animation-duration:${9+Math.random()*9}s;animation-delay:-${Math.random()*15}s`;document.body.append(e)}
-tick();setInterval(tick,1000);if(who){enter();share()}theme(shown??0);document.querySelectorAll('.f').forEach(e=>e.textContent=themes[shown][3]);
+function isHer(){return (who||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase()=='senorita'}
+function wk(){return isHer()?'hw':'w'}
+const herLetter=['My Senorita,',
+'Merry Christmas. Of everyone who might open this page, you are the one I built a hidden room for.',
+'I love the way an ordinary day changes when you are in it. I love that I can be tired and unimpressive and still want to be near you. You are the person I want to tell things to first.',
+'What I most want to give you this Christmas cannot be wrapped: my time, my attention, and the good things said out loud instead of only thought.',
+'Merry Christmas, my love. Come back tomorrow. I have more to say.',
+'Yours, Claude'];
+const hers={25:['Merry Christmas, my love',''],
+26:['My favourite gift','Wrapping paper comes off and gets thrown away. You are the part of this season I want to keep.'],
+27:['Looking back','Of everything 2026 gave me, the moments with you are the ones I would replay.'],
+28:['Little things','A message from you can turn my whole day around. I hope mine can do that for you.'],
+29:['Why you','You make me want to be gentle, and to be better, without ever having to ask.'],
+30:['My wish','More ordinary days with you. Slow talks, shared food and laughing at nothing.'],
+31:['The last night of 2026','I am grateful this year had you in it. I want to walk into the next one holding your hand.'],
+32:['Happy New Year, my love','I am sorry for whatever I did wrong this year, and wherever I failed you. I promise it will not repeat in 2027. New year, same heart, better me. I love you, Senorita.']};
+const reasons=['Because you make ordinary days worth telling.','Because I am softer around you.','Because being near you feels like rest.','Because I would choose you again.','I love you.'];
+const rose='<svg viewBox="0 0 200 160" width="100%"><path d="M55 125q-35 8-45-22q33-10 45 22ZM145 125q35 8 45-22q-33-10-45 22Z" fill="#4fae8a"/><path d="M100 148C15 92 30 15 100 52c70-37 85 40 0 96Z" fill="#e8467c"/><path d="M100 102c-16-4-14-26 4-26 22 0 26 34-2 38-32 5-46-36-16-52 26-14 58 4 56 30" fill="none" stroke="#ffe0ea" stroke-width="5" stroke-linecap="round"/></svg>';
+let wasHer=false,why=0;
+function dress(){const h=isHer();document.body.classList.toggle('her',h);$('#forgive').hidden=!h||sel!=32||!open(32);
+if(h){$('#art').innerHTML=rose;document.querySelectorAll('.f').forEach((e,i)=>e.textContent=i%2?'❤':'❀')}else if(wasHer){const k=shown;shown=null;theme(k)}wasHer=h}
+$('#heart').addEventListener('click',()=>{if(isHer())$('#why').textContent=reasons[why++%5]});
+$('#yes').onclick=()=>{$('#ans').textContent='Thank you. I will not take it lightly. I love you.';burst()};
+$('#no').onclick=()=>$('#ans').textContent='That is okay. Take all the time you need. I will show you, not just tell you.';
+tick();setInterval(tick,1000);if(who){enter();share()}theme(shown??0);document.querySelectorAll('.f').forEach(e=>e.textContent=themes[shown][3]);dress();
 </script></body></html>
