@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="theme-color" content="#1b1038"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>A Christmas letter from Claude</title>
-<meta name="claude:search" content="A Christmas letter from Claude that you sign with your name. A new message unlocks each day until 2027, with a countdown and a private New Year wish that returns at midnight.">
+<title>A letter is waiting for you</title><meta property="og:title" content="A letter is waiting for you">
+<meta name="claude:search" content="A December letter that you sign with your name. A new message unlocks each day until 2027, with a countdown and a private New Year wish that returns at midnight.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800&family=Great+Vibes&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--paper:#fbf3e4;--ink:#2a1b2e;--snow:#f7efff;--wax:#c8294a;--gold:#ffcb5c;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);background:#1b1038}
@@ -185,6 +185,7 @@ keys.forEach(k=>{const b=document.createElement('button');b.dataset.k=k;b.innerH
 function decode(el,t){clearInterval(typed);let i=0;typed=setInterval(()=>{i+=.7;el.textContent=[...t].map((c,k)=>k<i||c==' '?c:'✦*+'[Math.random()*3|0]).join('');if(i>=t.length){el.textContent=t;clearInterval(typed)}},30)}
 function draw(){
 document.querySelectorAll('#lights button').forEach(b=>{const k=+b.dataset.k;b.disabled=!open(k);b.className=(open(k)?'on ':'')+(k==sel&&open(k)?'sel':'')});
+head();
 if($('#show').hidden){theme(0);return}
 const early=!open(25);theme(early?0:sel);dress();$('#skyBox').hidden=!(SB_URL&&open(32)&&sel==32);if(!$('#skyBox').hidden)sky();
 const [t,m]=early?['Sealed until Christmas',`your letter opens at midnight.`]:(isHer()?hers:days)[sel];
@@ -246,5 +247,8 @@ if(h){$('#art').innerHTML=rose;document.querySelectorAll('.f').forEach((e,i)=>e.
 $('#heart').addEventListener('click',()=>{if(isHer())$('#why').textContent=reasons[why++%5]});
 $('#yes').onclick=()=>{$('#ans').textContent='Thank you. I will not take it lightly. I love you.';burst()};
 $('#no').onclick=()=>$('#ans').textContent='That is okay. Take all the time you need. I will show you, not just tell you.';
+const heads={25:['🎄','Merry Christmas'],26:['🎁','Happy Boxing Day'],27:['⏳','A day to look back'],28:['✨','Make room for new things'],29:['💌','A day to reconnect'],30:['🎯','Set your sights on 2027'],31:['🕛','The last night of 2026'],32:['🎆','Happy New Year 2027']};
+function head(){const inside=!$('#show').hidden,k=inside&&open(sel)?sel:keys.filter(open).pop()||25,[icon,text]=heads[k];
+document.title=`${icon} ${inside&&isHer()?'For my Senorita':text}`;$('#gate h2').textContent=text}
 tick();setInterval(tick,1000);if(who){enter();share()}theme(shown??0);document.querySelectorAll('.f').forEach(e=>e.textContent=themes[shown][3]);dress();
 </script></body></html>
